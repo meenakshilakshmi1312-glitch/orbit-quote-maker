@@ -1,65 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Orbit • Creative Quote Experience</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit • Creative Quote Experience</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <div class="stars" id="stars"></div>
-    <div class="moon"></div>
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
 
-    <!-- Stage 1: Welcome Window -->
-    <section id="welcome-window" class="stage-window">
-        <p class="opening-line">"Every star shines darkest before dawn."</p>
-        <p class="smile-sub">Open with a bright smile ✨</p>
-        <button id="open-smile-btn" class="primary-btn" type="button">
-            Open with a bright smile 😊
-        </button>
-    </section>
+  <!-- Stage 1: Welcome Window -->
+  <section id="welcome-window" class="stage-window">
+    <p class="opening-line">"Every star shines darkest before dawn."</p>
+    <p class="smile-sub">Open with a bright smile ✨</p>
+    <button id="open-smile-btn" class="primary-btn" type="button">
+      Open with a bright smile 😊
+    </button>
+  </section>
 
-    <!-- Stage 2: Center Orbit Helper -->
-    <section id="orbit-center-window" class="orbit-center-card hidden">
-        <div class="orbit-orb-lg">✦</div>
-        <h2>Orbit</h2>
-        <p class="orbit-ask">How can I help you? Tell me your problem or mood.</p>
+  <!-- Stage 2: Center Orbit Helper -->
+  <section id="orbit-center-window" class="orbit-center-card hidden">
+    <div class="orbit-orb-lg">✦</div>
+    <h2>Orbit</h2>
+    <p class="orbit-ask">How can I help you? Tell me your problem or mood.</p>
 
-        <button id="mic-btn" class="mic-big-btn" type="button">🎤 Talk to Orbit</button>
+    <button id="mic-btn" class="mic-big-btn" type="button">🎤 Talk to Orbit</button>
 
-        <form id="orbit-form" class="orbit-input-row">
-            <input id="orbit-input" type="text" placeholder="e.g., exam stress, feeling sad, tired, love, confidence..."
-                autocomplete="off" />
-            <button type="submit">Ask Orbit</button>
-        </form>
+    <form id="orbit-form" class="orbit-input-row">
+      <input
+        id="orbit-input"
+        type="text"
+        placeholder="e.g., exam stress, feeling sad, tired, love, confidence..."
+        autocomplete="off"
+      />
+      <button type="submit">Ask Orbit</button>
+    </form>
 
-        <p id="orbit-status" class="status-note"></p>
-    </section>
+    <p id="orbit-status" class="status-note"></p>
+  </section>
 
-    <!-- Stage 3: Creative Curly Quote Showcase + Satisfaction -->
-    <section id="quote-showcase" class="showcase-wrap hidden">
-        <div class="curly-frame">
-            <div class="curly-flourish">༺ ✦ ༻</div>
-            <p id="display-quote" class="big-quote-text"></p>
-            <p id="display-author" class="big-quote-author"></p>
-            <div id="display-smiley" class="quote-smiley">😊</div>
-        </div>
+  <!-- Stage 3: Creative Curly Quote Showcase -->
+  <section id="quote-showcase" class="showcase-wrap hidden">
+    <div class="curly-frame">
+      <div class="curly-flourish">༺ ✦ ༻</div>
+      <p id="display-quote" class="big-quote-text"></p>
+      <p id="display-author" class="big-quote-author"></p>
+      <div id="display-smiley" class="quote-smiley">😊</div>
+    </div>
 
-        <div class="satisfaction-box">
-            <p class="satisfaction-question">Are you satisfied? 🌟</p>
-            <div class="satisfaction-btns">
-                <button id="yes-satisfied-btn" class="sat-btn yes-btn" type="button">Yes, I am! 😊</button>
-                <button id="another-quote-btn" class="sat-btn another-btn" type="button">Another Quote 🔄</button>
-                <button id="back-to-orbit-btn" class="sat-btn ask-orbit-again-btn" type="button">Ask Orbit Again
-                    ✦</button>
-            </div>
-            <p id="sat-feedback" class="sat-feedback"></p>
-        </div>
-    </section>
+    <div class="quote-actions">
+      <button id="another-quote-btn" class="action-btn another-btn" type="button">Another Quote 🔄</button>
+      <button id="back-to-orbit-btn" class="action-btn ask-orbit-again-btn" type="button">Ask Orbit Again ✦</button>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>
