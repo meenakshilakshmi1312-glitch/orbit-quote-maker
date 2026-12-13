@@ -5,11 +5,11 @@ if (starsEl) {
     const s = document.createElement("div");
     s.className = "star";
     const size = Math.random() * 2.5 + 1;
-    s.style.width = `${size}px`;
-    s.style.height = `${size}px`;
-    s.style.top = `${Math.random() * 100}%`;
-    s.style.left = `${Math.random() * 100}%`;
-    s.style.setProperty("--d", `${Math.random() * 3 + 2}s`);
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.setProperty("--d", (Math.random() * 3 + 2) + "s");
     starsEl.appendChild(s);
   }
 }
@@ -120,4 +120,4 @@ const quotesBank = [
   { id: 83, category: "Stress & Anxiety", smiley: "☁️", tags: ["pressure", "expectations", "stress", "heavy", "breathe"], text: "You don't have to solve your whole life before going to sleep tonight.", author: "Orbit" },
   { id: 84, category: "Stress & Anxiety", smiley: "🎐", tags: ["anxious", "racing", "thoughts", "slow down", "calm"], text: "A racing mind doesn't mean disaster is coming; it just means your nervous system is loud.", author: "Orbit" },
   { id: 109, category: "Stress & Anxiety", smiley: "🌊", tags: ["frustrated", "irritated", "calm"], text: "Take a slow breath before answering a loud moment. Your calm matters.", author: "Orbit" },
-  { id: 110, category:
+  { id: 110, categor
