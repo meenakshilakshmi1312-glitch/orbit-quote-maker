@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orbit • Space Quote Experience</title>
+  <title>Orbit Motivational Quotes</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,22 +13,24 @@
   </div>
 
   <main class="orbit-stage">
-    <!-- Stage 1: Welcome Card -->
-    <section id="welcome-window" class="glass-card welcome-card">
-      <p class="eyebrow">✦ Orbit • Space Quote Experience ✦</p>
-      <blockquote class="hero-quote">
-        "Every star shines darkest before dawn."
+    <!-- Stage 1: Welcome Screen -->
+    <section id="welcome-window" class="welcome-screen">
+      <h1 class="main-white-title">Orbit Motivational Quotes</h1>
+      <p class="sweet-smile-text">Open with a sweet smile</p>
+
+      <blockquote class="beautiful-quote">
+        "In the middle of every difficulty lies opportunity, and every quiet dawn carries a brand-new beginning."
       </blockquote>
-      <p class="hero-author">— Victor Hugo</p>
-      <button id="open-smile-btn" type="button" class="primary-btn">
-        Open with a bright smile ✨
-      </button>
+      <p class="quote-by">— Albert Einstein &amp; Orbit</p>
+
+      <div id="open-smile-btn" class="click-box" role="button" tabindex="0">
+        Click here to open ✨
+      </div>
     </section>
 
     <!-- Stage 2: Mood & Voice Input Card -->
     <section id="orbit-center-window" class="glass-card orbit-card hidden">
       <div class="orbit-header">
-        <span class="badge">✨ Orbit Companion</span>
         <h2>How are you feeling today?</h2>
         <p id="orbit-status" class="status-text">
           Share your mood, feeling, or situation to find a quote.
@@ -72,5 +74,7 @@
       </div>
     </section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
