@@ -21,9 +21,15 @@
       <blockquote class="beautiful-quote">
         "In the middle of every difficulty lies opportunity, and every quiet dawn carries a brand-new beginning."
       </blockquote>
-      <p class="quote-by">— Albert Einstein &amp; Orbit</p>
+      <p class="quote-by">- Albert Einstein &amp; Orbit</p>
 
-      <div id="open-smile-btn" class="click-box" role="button" tabindex="0">
+      <div
+        id="open-smile-btn"
+        class="click-box"
+        role="button"
+        tabindex="0"
+        onclick="document.getElementById('welcome-window').classList.add('hidden'); document.getElementById('orbit-center-window').classList.remove('hidden');"
+      >
         Click here to open ✨
       </div>
     </section>
@@ -54,27 +60,4 @@
       </form>
     </section>
 
-    <!-- Stage 3: Decorative Quote Showcase -->
-    <section id="quote-showcase" class="glass-card quote-card hidden">
-      <div class="quote-frame">
-        <div id="display-smiley" class="quote-smiley">✨</div>
-        <p id="display-quote" class="quote-text">
-          "Every star shines darkest before dawn."
-        </p>
-        <p id="display-author" class="quote-author">— Victor Hugo</p>
-      </div>
-
-      <div class="quote-actions">
-        <button id="another-quote-btn" type="button" class="secondary-btn">
-          Another Quote 🔄
-        </button>
-        <button id="back-to-orbit-btn" type="button" class="primary-btn">
-          Ask Orbit Again ✨
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+    <!-- Stage 3: Decorative
