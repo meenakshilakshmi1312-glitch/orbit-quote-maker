@@ -1,294 +1,281 @@
 
-    * {
+  * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-deep: #070918;
+  --bg-mid: #141233;
+  --card-bg: rgba(20, 24, 54, 0.72);
+  --card-border: rgba(214, 198, 255, 0.22);
+  --text-main: #f6f4ff;
+  --text-muted: #c2bce0;
+  --accent-gold: #ffd27d;
+  --accent-violet: #8d6bff;
+  --accent-pink: #ff7eb6;
 }
 
 body {
   min-height: 100vh;
-  background: radial-gradient(ellipse at bottom, #1e293b 0%, #090d16 100%);
-  color: #ffffff;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #1d194b 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  position: relative;
+  padding: 20px;
   overflow-x: hidden;
+  position: relative;
 }
 
-/* Space Stars & Moon */
-.stars {
+/* Starry Sky & Moon */
+.sky-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+}
+
+.moon {
+  position: absolute;
+  top: 7%;
+  right: 10%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff8dc, #f4d58d 65%, #d6a84f 100%);
+  box-shadow: 0 0 35px rgba(255, 226, 150, 0.45);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 28% 72%, #e9dcff, transparent),
+    radial-gradient(2px 2px at 45% 25%, #fff3c4, transparent),
+    radial-gradient(1.5px 1.5px at 66% 15%, #ffffff, transparent),
+    radial-gradient(2px 2px at 78% 64%, #d8c8ff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 36%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 20% 88%, #fff3c4, transparent),
+    radial-gradient(2px 2px at 58% 82%, #ffffff, transparent);
+  opacity: 0.85;
 }
 
 .star {
   position: absolute;
-  background: #ffffff;
   border-radius: 50%;
-  animation: twinkle var(--d) infinite ease-in-out;
+  background: #ffffff;
+  animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.25);
-  }
-}
-
-.moon {
-  position: fixed;
-  top: 48px;
-  right: 56px;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fffef5, #cbd5e1 75%, #94a3b8);
-  box-shadow: 0 0 35px rgba(255, 254, 240, 0.45);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Stage 1: Welcome Window */
-.stage-window {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 560px;
-  background: rgba(15, 23, 42, 0.84);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(167, 139, 250, 0.4);
-  border-radius: 28px;
-  padding: 38px 30px;
-  text-align: center;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-  animation: popIn 0.35s ease;
-}
-
-@keyframes popIn {
   from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    opacity: 0.25;
+    transform: scale(0.85);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1.15);
   }
 }
 
-.hidden {
-  display: none !important;
-}
-
-.opening-line {
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #f8fafc;
-  margin-bottom: 12px;
-}
-
-.smile-sub {
-  font-size: 1.05rem;
-  color: #fde68a;
-  margin-bottom: 26px;
-}
-
-.primary-btn {
-  background: linear-gradient(135deg, #6366f1, #ec4899);
-  color: #ffffff;
-  border: none;
-  padding: 13px 26px;
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
-  transition: transform 0.15s ease;
-}
-
-.primary-btn:hover {
-  transform: translateY(-2px);
-}
-
-/* Stage 2: Center Orbit Assistant */
-.orbit-center-card {
+/* Main Stage & Glass Cards */
+.orbit-stage {
   position: relative;
-  z-index: 10;
+  z-index: 1;
   width: 100%;
-  max-width: 540px;
-  background: rgba(248, 250, 252, 0.96);
-  color: #0f172a;
-  border-radius: 28px;
+  max-width: 560px;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
   padding: 32px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(167, 139, 250, 0.08);
   text-align: center;
-  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
-  animation: popIn 0.35s ease;
 }
 
-.orbit-orb-lg {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #4f46e5, #ec4899);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-size: 1.9rem;
-  box-shadow: 0 0 28px rgba(168, 85, 247, 0.55);
+.hidden {
+  display: none;
 }
 
-.orbit-center-card h2 {
-  font-size: 1.4rem;
-  margin-bottom: 6px;
-  color: #1e1b4b;
-}
-
-.orbit-ask {
-  font-size: 1rem;
-  color: #475569;
-  margin-bottom: 18px;
-}
-
-.mic-big-btn {
-  background: linear-gradient(135deg, #4f46e5, #9333ea);
-  color: #ffffff;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
+/* Welcome Card */
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
   margin-bottom: 16px;
 }
 
-.mic-big-btn.listening {
-  background: #dc2626;
-}
-
-.orbit-input-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.orbit-input-row input {
-  flex: 1;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid #cbd5e1;
-  font-size: 0.95rem;
-  outline: none;
-  color: #0f172a;
-}
-
-.orbit-input-row input:focus {
-  border-color: #7c3aed;
-}
-
-.orbit-input-row button {
-  background: #4f46e5;
-  color: #ffffff;
-  border: none;
-  padding: 0 20px;
-  border-radius: 14px;
+.hero-quote {
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
   font-weight: 600;
-  cursor: pointer;
-}
-
-.status-note {
-  margin-top: 12px;
-  font-size: 0.85rem;
-  color: #64748b;
-  min-height: 20px;
-}
-
-/* Stage 3: Creative Curly/Decorative Quote Showcase */
-.showcase-wrap {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 650px;
-  text-align: center;
-  animation: popIn 0.4s ease;
-}
-
-.curly-frame {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(168, 85, 247, 0.18));
-  backdrop-filter: blur(18px);
-  border: 2px dashed rgba(253, 230, 138, 0.65);
-  border-radius: 48px 18px 48px 18px;
-  padding: 42px 32px;
-  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.06);
-  position: relative;
-}
-
-.curly-flourish {
-  font-size: 1.3rem;
-  color: #fde68a;
-  letter-spacing: 6px;
+  line-height: 1.45;
   margin-bottom: 12px;
 }
 
-.big-quote-text {
-  font-size: 1.75rem;
-  line-height: 1.5;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 14px;
+.hero-author {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 26px;
 }
 
-.big-quote-author {
-  font-size: 1.05rem;
-  font-style: italic;
-  color: #e2e8f0;
-  margin-bottom: 14px;
+/* Orbit Input Card */
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(141, 107, 255, 0.2);
+  border: 1px solid rgba(196, 178, 255, 0.35);
+  color: #e7deff;
+  margin-bottom: 12px;
 }
 
-.quote-smiley {
-  font-size: 2.2rem;
-  margin-top: 6px;
+.orbit-card h2 {
+  font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+  margin-bottom: 8px;
 }
 
-/* Actions Below Quote */
-.quote-actions {
-  margin-top: 22px;
+.status-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+  min-height: 1.4em;
+}
+
+.voice-row {
+  margin-bottom: 18px;
+}
+
+.mood-form {
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.action-btn {
-  padding: 11px 20px;
+.mood-form input {
+  flex: 1 1 220px;
+  padding: 13px 16px;
   border-radius: 14px;
-  border: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 13, 32, 0.75);
+  color: var(--text-main);
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.action-btn:hover {
+.mood-form input::placeholder {
+  color: rgba(194, 188, 224, 0.65);
+}
+
+.mood-form input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(255, 210, 125, 0.18);
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
   transform: translateY(-2px);
 }
 
-.another-btn {
-  background: #6366f1;
-  color: #ffffff;
+button:active {
+  transform: translateY(0);
 }
 
-.ask-orbit-again-btn {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}}
+.primary-btn {
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  color: #161029;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-pink));
+  box-shadow: 0 10px 24px rgba(255, 168, 150, 0.3);
+}
+
+.secondary-btn {
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: rgba(141, 107, 255, 0.28);
+  border: 1px solid rgba(214, 198, 255, 0.32);
+}
+
+.mic-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 210, 125, 0.4);
+}
+
+.mic-btn.listening {
+  background: rgba(255, 126, 182, 0.25);
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 20px rgba(255, 126, 182, 0.4);
+}
+
+/* Quote Showcase */
+.quote-frame {
+  padding: 24px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 210, 125, 0.35);
+  background: rgba(11, 14, 34, 0.58);
+  margin-bottom: 22px;
+}
+
+.quote-smiley {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.quote-text {
+  font-size: clamp(1.2rem, 3.6vw, 1.55rem);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.quote-author {
+  color: var(--accent-gold);
+  font-size: 0.95rem;
+}
+
+.quote-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 24px 18px;
+  }
+
+  .mood-form {
+    flex-direction: column;
+  }
+
+  .secondary-btn,
+  .primary-btn {
+    width: 100%;
+  }
+}
