@@ -3,58 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orbit • Creative Quote Experience</title>
+  <title>Orbit • Space Quote Experience</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="stars" id="stars"></div>
-  <div class="moon"></div>
+  <div class="sky-bg">
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+  </div>
 
-  <!-- Stage 1: Welcome Window -->
-  <section id="welcome-window" class="stage-window">
-    <p class="opening-line">"Every star shines darkest before dawn."</p>
-    <p class="smile-sub">Open with a bright smile ✨</p>
-    <button id="open-smile-btn" class="primary-btn" type="button">
-      Open with a bright smile 😊
-    </button>
-  </section>
+  <main class="orbit-stage">
+    <!-- Stage 1: Welcome Card -->
+    <section id="welcome-window" class="glass-card welcome-card">
+      <p class="eyebrow">✦ Orbit • Space Quote Experience ✦</p>
+      <blockquote class="hero-quote">
+        "Every star shines darkest before dawn."
+      </blockquote>
+      <p class="hero-author">— Victor Hugo</p>
+      <button id="open-smile-btn" type="button" class="primary-btn">
+        Open with a bright smile ✨
+      </button>
+    </section>
 
-  <!-- Stage 2: Center Orbit Helper -->
-  <section id="orbit-center-window" class="orbit-center-card hidden">
-    <div class="orbit-orb-lg">✦</div>
-    <h2>Orbit</h2>
-    <p class="orbit-ask">How can I help you? Tell me your problem or mood.</p>
+    <!-- Stage 2: Mood & Voice Input Card -->
+    <section id="orbit-center-window" class="glass-card orbit-card hidden">
+      <div class="orbit-header">
+        <span class="badge">✨ Orbit Companion</span>
+        <h2>How are you feeling today?</h2>
+        <p id="orbit-status" class="status-text">
+          Share your mood, feeling, or situation to find a quote.
+        </p>
+      </div>
 
-    <button id="mic-btn" class="mic-big-btn" type="button">🎤 Talk to Orbit</button>
+      <div class="voice-row">
+        <button id="mic-btn" type="button" class="mic-btn">
+          🎤 Talk to Orbit
+        </button>
+      </div>
 
-    <form id="orbit-form" class="orbit-input-row">
-      <input
-        id="orbit-input"
-        type="text"
-        placeholder="e.g., exam stress, feeling sad, tired, love, confidence..."
-        autocomplete="off"
-      />
-      <button type="submit">Ask Orbit</button>
-    </form>
+      <form id="orbit-form" class="mood-form">
+        <input
+          id="orbit-input"
+          type="text"
+          placeholder="Type a mood (e.g., happy mood, sad, angry, tired, stressed)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="secondary-btn">Find Quote</button>
+      </form>
+    </section>
 
-    <p id="orbit-status" class="status-note"></p>
-  </section>
+    <!-- Stage 3: Decorative Quote Showcase -->
+    <section id="quote-showcase" class="glass-card quote-card hidden">
+      <div class="quote-frame">
+        <div id="display-smiley" class="quote-smiley">✨</div>
+        <p id="display-quote" class="quote-text">
+          "Every star shines darkest before dawn."
+        </p>
+        <p id="display-author" class="quote-author">— Victor Hugo</p>
+      </div>
 
-  <!-- Stage 3: Creative Curly Quote Showcase -->
-  <section id="quote-showcase" class="showcase-wrap hidden">
-    <div class="curly-frame">
-      <div class="curly-flourish">༺ ✦ ༻</div>
-      <p id="display-quote" class="big-quote-text"></p>
-      <p id="display-author" class="big-quote-author"></p>
-      <div id="display-smiley" class="quote-smiley">😊</div>
-    </div>
-
-    <div class="quote-actions">
-      <button id="another-quote-btn" class="action-btn another-btn" type="button">Another Quote 🔄</button>
-      <button id="back-to-orbit-btn" class="action-btn ask-orbit-again-btn" type="button">Ask Orbit Again ✦</button>
-    </div>
-  </section>
-
-  <script src="script.js"></script>
+      <div class="quote-actions">
+        <button id="another-quote-btn" type="button" class="secondary-btn">
+          Another Quote 🔄
+        </button>
+        <button id="back-to-orbit-btn" type="button" class="primary-btn">
+          Ask Orbit Again ✨
+        </button>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
