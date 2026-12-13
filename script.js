@@ -12,8 +12,22 @@ for (let i = 0; i < 90; i++) {
   starsEl.appendChild(s);
 }
 
-// 120 Quotes across 8 categories (15 per category)
+// 132 Quotes across 9 categories (including Happiness & Joy, Sad, Angry, etc.)
 const quotesBank = [
+  // 0. Happiness & Joy
+  { id: 121, category: "Happiness & Joy", smiley: "😄", tags: ["happy", "happiness", "joy", "smile", "cheerful", "excited", "good mood", "yay", "bliss"], text: "Happiness is not something ready made. It comes from your own actions.", author: "Dalai Lama" },
+  { id: 122, category: "Happiness & Joy", smiley: "🌞", tags: ["happy", "happiness", "joy", "bright", "sunny", "good mood", "positive"], text: "Keep your face always toward the sunshine—and shadows will fall behind you.", author: "Walt Whitman" },
+  { id: 123, category: "Happiness & Joy", smiley: "🎉", tags: ["happy", "happiness", "joy", "laugh", "smile", "fun"], text: "Sometimes your joy is the source of your smile, but sometimes your smile can be the source of your joy.", author: "Thich Nhat Hanh" },
+  { id: 124, category: "Happiness & Joy", smiley: "✨", tags: ["happy", "happiness", "joy", "grateful", "light", "good mood"], text: "Joy is the simplest form of gratitude.", author: "Karl Barth" },
+  { id: 125, category: "Happiness & Joy", smiley: "🌈", tags: ["happy", "happiness", "joy", "good day", "excited", "alive"], text: "Enjoy the little things, for one day you may look back and realize they were the big things.", author: "Robert Brault" },
+  { id: 126, category: "Happiness & Joy", smiley: "🥳", tags: ["happy", "happiness", "joy", "celebrate", "smile", "cheerful"], text: "The most wasted of all days is one without laughter.", author: "E.E. Cummings" },
+  { id: 127, category: "Happiness & Joy", smiley: "🌻", tags: ["happy", "happiness", "joy", "warm", "bright", "positive"], text: "Happiness blooms from within when you let yourself enjoy the present moment.", author: "Orbit" },
+  { id: 128, category: "Happiness & Joy", smiley: "💫", tags: ["happy", "happiness", "joy", "good mood", "lighthearted", "smile"], text: "Let today feel light—your good mood is a gift worth holding onto.", author: "Orbit" },
+  { id: 129, category: "Happiness & Joy", smiley: "🎈", tags: ["happy", "happiness", "joy", "excited", "fun", "cheerful"], text: "Good energy is contagious—shine bright and pass a little warmth around.", author: "Orbit" },
+  { id: 130, category: "Happiness & Joy", smiley: "🌸", tags: ["happy", "happiness", "joy", "content", "sweet", "peaceful"], text: "Simple moments of real happiness are the sweetest chapters of life.", author: "Orbit" },
+  { id: 131, category: "Happiness & Joy", smiley: "☀️", tags: ["happy", "happiness", "joy", "bright", "smile", "good day"], text: "A genuine smile changes the whole room—keep yours glowing today.", author: "Orbit" },
+  { id: 132, category: "Happiness & Joy", smiley: "🦋", tags: ["happy", "happiness", "joy", "free", "light", "good mood"], text: "When your heart feels light and happy, savor every single beat of it.", author: "Orbit" },
+
   // 1. Motivation
   { id: 1, category: "Motivation", smiley: "🚀", tags: ["motivate", "start", "action", "dream", "goal", "lazy", "procrastinate"], text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
   { id: 2, category: "Motivation", smiley: "✨", tags: ["impossible", "start", "action", "dream", "goal"], text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
@@ -48,7 +62,15 @@ const quotesBank = [
   { id: 101, category: "Sad & Healing", smiley: "🏡", tags: ["homesick", "home", "miss", "far", "alone"], text: "Missing home isn't childish—it's just your heart reaching for where it feels safe.", author: "Orbit" },
   { id: 102, category: "Sad & Healing", smiley: "🫧", tags: ["misunderstood", "nobody understands", "alone", "sad", "hurt"], text: "It aches when you explain your heart and still feel misunderstood—your feelings remain real anyway.", author: "Orbit" },
 
-  // 3. Romantic
+  // 3. Angry & Frustrated
+  { id: 133, category: "Angry & Frustrated", smiley: "🌊", tags: ["angry", "anger", "mad", "frustrated", "irritated", "furious", "upset"], text: "Holding onto anger is like grasping a hot coal with the intent of throwing it at someone else; you are the one who gets burned.", author: "Buddha" },
+  { id: 134, category: "Angry & Frustrated", smiley: "🌬️", tags: ["angry", "anger", "mad", "frustrated", "temper", "calm"], text: "For every minute you remain angry, you give up sixty seconds of peace of mind.", author: "Ralph Waldo Emerson" },
+  { id: 135, category: "Angry & Frustrated", smiley: "🍃", tags: ["angry", "anger", "mad", "frustrated", "irritated", "breathe"], text: "You don't have to react immediately to every spark—cooling down gives you back your power.", author: "Orbit" },
+  { id: 136, category: "Angry & Frustrated", smiley: "🕯️", tags: ["angry", "anger", "mad", "frustrated", "hurt", "unfair"], text: "Feeling angry often means a boundary was crossed or something mattered deeply to you.", author: "Orbit" },
+  { id: 137, category: "Angry & Frustrated", smiley: "🌿", tags: ["angry", "anger", "mad", "frustrated", "annoyed", "peace"], text: "Let the heat pass before you decide what to say or do next.", author: "Orbit" },
+  { id: 138, category: "Angry & Frustrated", smiley: "🕊️", tags: ["angry", "anger", "mad", "frustrated", "let go", "calm"], text: "Peace is worth more than winning an argument in your own head.", author: "Orbit" },
+
+  // 4. Romantic
   { id: 17, category: "Romantic", smiley: "💖", tags: ["love", "romantic", "soul", "together", "heart"], text: "Whatever our souls are made of, yours and mine are the same.", author: "Emily Brontë" },
   { id: 18, category: "Romantic", smiley: "🥰", tags: ["love", "romantic", "sun", "moon", "stars"], text: "You are my sun, my moon, and all my stars.", author: "E.E. Cummings" },
   { id: 19, category: "Romantic", smiley: "💕", tags: ["love", "romantic", "heart", "world"], text: "In all the world, there is no heart for me like yours.", author: "Maya Angelou" },
@@ -65,7 +87,7 @@ const quotesBank = [
   { id: 104, category: "Romantic", smiley: "🕊️", tags: ["forgiveness", "fight", "argument", "love", "understand"], text: "Loving someone human means learning how to listen past the anger to the hurt underneath.", author: "Orbit" },
   { id: 105, category: "Romantic", smiley: "✨", tags: ["grateful", "thankful", "blessed", "love", "happy"], text: "When someone makes your day feel lighter just by existing, hold onto that gratitude.", author: "Orbit" },
 
-  // 4. Study & Focus
+  // 5. Study & Focus
   { id: 25, category: "Study & Focus", smiley: "🎯", tags: ["study", "exam", "focus", "distracted", "concentrate"], text: "Focus on being productive instead of busy.", author: "Tim Ferriss" },
   { id: 26, category: "Study & Focus", smiley: "📚", tags: ["study", "exam", "learn", "knowledge", "read"], text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin" },
   { id: 27, category: "Study & Focus", smiley: "⚡", tags: ["study", "exam", "focus", "attention", "one"], text: "Where focus goes, energy flows. Pick one task right now.", author: "Tony Robbins" },
@@ -76,4 +98,24 @@ const quotesBank = [
   { id: 32, category: "Study & Focus", smiley: "🔭", tags: ["study", "exam", "focus", "laser", "goal"], text: "Starve your distractions, feed your focus.", author: "Anonymous" },
   { id: 77, category: "Study & Focus", smiley: "📝", tags: ["study", "exam", "overwhelmed", "syllabus", "behind"], text: "Staring at ten chapters at once freezes the brain; pick one small page and start there.", author: "Orbit" },
   { id: 78, category: "Study & Focus", smiley: "🎧", tags: ["study", "distracted", "phone", "focus", "mind"], text: "Your mind isn't broken when it wanders—it's just looking for relief from pressure.", author: "Orbit" },
-  { id: 79, category: "Study & Focus", smiley: "⏳",
+  { id: 79, category: "Study & Focus", smiley: "⏳", tags: ["exam", "deadline", "panicking", "study", "time"], text: "Panic spends energy you need right now; do what you can with the clock you have.", author: "Orbit" },
+  { id: 80, category: "Study & Focus", smiley: "🌱", tags: ["study", "not getting it", "confused", "learn", "slow"], text: "Not understanding something on the first pass doesn't mean you aren't smart.", author: "Orbit" },
+  { id: 106, category: "Study & Focus", smiley: "🕯️", tags: ["grades", "marks", "disappoint", "parents", "exam"], text: "A test paper measures one afternoon of memory, never the whole worth of a human being.", author: "Orbit" },
+  { id: 107, category: "Study & Focus", smiley: "🧩", tags: ["procrastinate", "avoiding", "scared", "study", "start"], text: "Often we delay starting not because we're lazy, but because we're afraid of doing it badly.", author: "Orbit" },
+  { id: 108, category: "Study & Focus", smiley: "☕", tags: ["late night", "studying", "brain fog", "focus", "steady"], text: "Gentle consistency beats frantic all-nighters every single time.", author: "Orbit" },
+
+  // 6. Stress & Anxiety
+  { id: 33, category: "Stress & Anxiety", smiley: "🍃", tags: ["stress", "anxious", "anxiety", "worry", "overthink"], text: "You do not have to control every thought. Let the loud ones pass by.", author: "Orbit" },
+  { id: 34, category: "Stress & Anxiety", smiley: "🌤️", tags: ["stress", "worry", "future", "fear"], text: "We suffer more often in imagination than in reality.", author: "Seneca" },
+  { id: 35, category: "Stress & Anxiety", smiley: "🌬️", tags: ["stress", "breath", "breathe", "calm", "panic"], text: "Take a slow breath in, hold for four seconds, and exhale.", author: "Orbit" },
+  { id: 36, category: "Stress & Anxiety", smiley: "🕊️", tags: ["stress", "overthink", "mind", "quiet"], text: "Quiet the mind and the soul will speak.", author: "Ma Jaya Sati Bhagavati" },
+  { id: 37, category: "Stress & Anxiety", smiley: "✨", tags: ["stress", "today", "present", "now"], text: "Let go of what you cannot control and focus on this moment.", author: "Orbit" },
+  { id: 38, category: "Stress & Anxiety", smiley: "🌿", tags: ["stress", "heavy", "burden", "step"], text: "Set down the heavy bag for five minutes; breathe easy.", author: "Orbit" },
+  { id: 39, category: "Stress & Anxiety", smiley: "🧘", tags: ["stress", "peace", "inner", "calm"], text: "Peace comes from within. Do not seek it without.", author: "Buddha" },
+  { id: 40, category: "Stress & Anxiety", smiley: "🌌", tags: ["stress", "sky", "look up", "perspective"], text: "Look up at the stars and not down at your feet.", author: "Stephen Hawking" },
+  { id: 81, category: "Stress & Anxiety", smiley: "🫧", tags: ["overthink", "night", "spiral", "anxiety", "what if"], text: "Your brain replays 'what ifs' trying to protect you, even when it only tires you out.", author: "Orbit" },
+  { id: 82, category: "Stress & Anxiety", smiley: "⚓", tags: ["restless", "on edge", "anxiety", "grounded", "now"], text: "Feel your feet on the floor for a second—right here, in this exact minute, you are okay.", author: "Orbit" },
+  { id: 83, category: "Stress & Anxiety", smiley: "☁️", tags: ["pressure", "expectations", "stress", "heavy", "breathe"], text: "You don't have to solve your whole life before going to sleep tonight.", author: "Orbit" },
+  { id: 84, category: "Stress & Anxiety", smiley: "🎐", tags: ["anxious", "racing", "thoughts", "slow down", "calm"], text: "A racing mind doesn't mean disaster is coming; it just means your nervous system is loud.", author: "Orbit" },
+  { id: 109, category: "Stress & Anxiety", smiley: "🌊", tags: ["frustrated", "irritated", "calm"], text: "Take a slow breath before answering a loud moment—your calm matters.", author: "Orbit" },
+  { id: 110, category: "Stre
