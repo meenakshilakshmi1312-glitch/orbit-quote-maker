@@ -57,7 +57,8 @@
 
   var activePool = quotesBank;
 
-  function openNext() {
+  function openNext(e) {
+    if (e && e.preventDefault) e.preventDefault();
     if (welcomeWindow) welcomeWindow.classList.add("hidden");
     if (quoteShowcase) quoteShowcase.classList.add("hidden");
     if (orbitCenterWindow) orbitCenterWindow.classList.remove("hidden");
@@ -66,6 +67,9 @@
 
   if (openSmileBtn) {
     openSmileBtn.addEventListener("click", openNext);
+    openSmileBtn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") openNext(e);
+    });
     openSmileBtn.onclick = openNext;
   }
 
