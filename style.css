@@ -1,31 +1,30 @@
 
-  * {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 :root {
-  --bg-deep: #070918;
-  --bg-mid: #141233;
-  --card-bg: rgba(20, 24, 54, 0.72);
-  --card-border: rgba(214, 198, 255, 0.22);
-  --text-main: #f6f4ff;
-  --text-muted: #c2bce0;
-  --accent-gold: #ffd27d;
-  --accent-violet: #8d6bff;
-  --accent-pink: #ff7eb6;
+  --blue-deep: #071936;
+  --blue-mid: #0d3266;
+  --blue-bright: #164e96;
+  --white-pure: #ffffff;
+  --white-soft: #e6f0ff;
+  --card-bg: rgba(11, 35, 72, 0.72);
+  --card-border: rgba(255, 255, 255, 0.25);
+  --accent-gold: #ffd875;
 }
 
 body {
   min-height: 100vh;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: var(--text-main);
-  background: radial-gradient(circle at top, #1d194b 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+  color: var(--white-pure);
+  background: radial-gradient(circle at top, var(--blue-bright) 0%, var(--blue-mid) 48%, var(--blue-deep) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
   overflow-x: hidden;
   position: relative;
 }
@@ -42,26 +41,17 @@ body {
 .moon {
   position: absolute;
   top: 7%;
-  right: 10%;
-  width: 74px;
-  height: 74px;
+  right: 9%;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff8dc, #f4d58d 65%, #d6a84f 100%);
-  box-shadow: 0 0 35px rgba(255, 226, 150, 0.45);
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e8f1ff 65%, #9ec2f5 100%);
+  box-shadow: 0 0 36px rgba(190, 220, 255, 0.45);
 }
 
 .stars {
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(2px 2px at 12% 18%, #ffffff, transparent),
-    radial-gradient(1.5px 1.5px at 28% 72%, #e9dcff, transparent),
-    radial-gradient(2px 2px at 45% 25%, #fff3c4, transparent),
-    radial-gradient(1.5px 1.5px at 66% 15%, #ffffff, transparent),
-    radial-gradient(2px 2px at 78% 64%, #d8c8ff, transparent),
-    radial-gradient(1.5px 1.5px at 88% 36%, #ffffff, transparent),
-    radial-gradient(1.5px 1.5px at 20% 88%, #fff3c4, transparent),
-    radial-gradient(2px 2px at 58% 82%, #ffffff, transparent);
   opacity: 0.85;
 }
 
@@ -79,75 +69,107 @@ body {
   }
   to {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.2);
   }
 }
 
-/* Main Stage & Glass Cards */
+/* Main Stage */
 .orbit-stage {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 560px;
+  max-width: 720px;
 }
 
+.welcome-screen {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.main-white-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.sweet-smile-text {
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  color: var(--white-soft);
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+.beautiful-quote {
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  font-style: italic;
+  line-height: 1.55;
+  color: #ffffff;
+  max-width: 640px;
+  margin: 0 auto 12px;
+}
+
+.quote-by {
+  color: var(--white-soft);
+  font-size: 1rem;
+  margin-bottom: 34px;
+}
+
+/* Click Box */
+.click-box {
+  display: inline-block;
+  min-width: 240px;
+  padding: 16px 32px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.click-box:hover {
+  background: #ffffff;
+  color: var(--blue-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(255, 255, 255, 0.25);
+}
+
+.click-box:active {
+  transform: translateY(0);
+}
+
+/* Glass Cards for Stage 2 & Stage 3 */
 .glass-card {
   background: var(--card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--card-border);
   border-radius: 24px;
-  padding: 32px 26px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(167, 139, 250, 0.08);
+  padding: 34px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   text-align: center;
 }
 
 .hidden {
-  display: none;
-}
-
-/* Welcome Card */
-.eyebrow {
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-gold);
-  margin-bottom: 16px;
-}
-
-.hero-quote {
-  font-size: clamp(1.35rem, 4vw, 1.8rem);
-  font-weight: 600;
-  line-height: 1.45;
-  margin-bottom: 12px;
-}
-
-.hero-author {
-  color: var(--text-muted);
-  font-size: 0.98rem;
-  margin-bottom: 26px;
-}
-
-/* Orbit Input Card */
-.badge {
-  display: inline-block;
-  font-size: 0.8rem;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(141, 107, 255, 0.2);
-  border: 1px solid rgba(196, 178, 255, 0.35);
-  color: #e7deff;
-  margin-bottom: 12px;
+  display: none !important;
 }
 
 .orbit-card h2 {
-  font-size: clamp(1.3rem, 3.8vw, 1.65rem);
-  margin-bottom: 8px;
+  font-size: clamp(1.4rem, 3vw, 1.95rem);
+  color: #ffffff;
+  margin-bottom: 10px;
 }
 
 .status-text {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  color: var(--white-soft);
+  font-size: 1rem;
   margin-bottom: 22px;
   min-height: 1.4em;
 }
@@ -158,36 +180,33 @@ body {
 
 .mood-form {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .mood-form input {
-  flex: 1 1 220px;
-  padding: 13px 16px;
+  flex: 1 1 240px;
+  padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(10, 13, 32, 0.75);
-  color: var(--text-main);
-  font-size: 0.96rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(5, 20, 44, 0.72);
+  color: #ffffff;
+  font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .mood-form input::placeholder {
-  color: rgba(194, 188, 224, 0.65);
+  color: rgba(230, 240, 255, 0.65);
 }
 
 .mood-form input:focus {
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px rgba(255, 210, 125, 0.18);
+  border-color: #ffffff;
 }
 
-/* Buttons */
 button {
   cursor: pointer;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 700;
   border: none;
   transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
@@ -196,66 +215,59 @@ button:hover {
   transform: translateY(-2px);
 }
 
-button:active {
-  transform: translateY(0);
-}
-
 .primary-btn {
   padding: 13px 24px;
-  border-radius: 999px;
-  font-size: 0.98rem;
-  color: #161029;
-  background: linear-gradient(135deg, var(--accent-gold), var(--accent-pink));
-  box-shadow: 0 10px 24px rgba(255, 168, 150, 0.3);
+  border-radius: 14px;
+  font-size: 1rem;
+  color: var(--blue-deep);
+  background: #ffffff;
 }
 
 .secondary-btn {
   padding: 13px 20px;
   border-radius: 14px;
-  font-size: 0.95rem;
-  color: var(--text-main);
-  background: rgba(141, 107, 255, 0.28);
-  border: 1px solid rgba(214, 198, 255, 0.32);
+  font-size: 0.98rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .mic-btn {
-  padding: 12px 22px;
+  padding: 12px 24px;
   border-radius: 999px;
-  font-size: 0.95rem;
-  color: var(--text-main);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 210, 125, 0.4);
+  font-size: 0.98rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .mic-btn.listening {
-  background: rgba(255, 126, 182, 0.25);
-  border-color: var(--accent-pink);
-  box-shadow: 0 0 20px rgba(255, 126, 182, 0.4);
+  background: #ffffff;
+  color: var(--blue-deep);
 }
 
-/* Quote Showcase */
 .quote-frame {
-  padding: 24px 20px;
+  padding: 26px 22px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 210, 125, 0.35);
-  background: rgba(11, 14, 34, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(5, 20, 44, 0.55);
   margin-bottom: 22px;
 }
 
 .quote-smiley {
-  font-size: 2rem;
+  font-size: 2.2rem;
   margin-bottom: 10px;
 }
 
 .quote-text {
-  font-size: clamp(1.2rem, 3.6vw, 1.55rem);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
   line-height: 1.5;
   margin-bottom: 12px;
 }
 
 .quote-author {
   color: var(--accent-gold);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .quote-actions {
@@ -265,9 +277,9 @@ button:active {
   flex-wrap: wrap;
 }
 
-@media (max-width: 480px) {
-  .glass-card {
-    padding: 24px 18px;
+@media (max-width: 520px) {
+  .click-box {
+    width: 100%;
   }
 
   .mood-form {
